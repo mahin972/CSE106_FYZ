@@ -1,0 +1,95 @@
+Student ID: 2026-260-2-202 | Md.Shahorial Al Mahin | CSE106 Section 12
+==============================================================
+--- GCD tests ---
+GCD(48, 18)                expected 6                    got 6                    PASS
+GCD(0, 7)                  expected 7                    got 7                    PASS
+GCD(0, 0)                  expected 0                    got 0                    PASS
+GCD(10^18, 10^18-1000)     expected 1000                 got 1000                 PASS
+GCD(10^18-1, 10^18-2)      expected 1                    got 1                    PASS
+--- isPrime tests ---
+isPrime(0)                 expected false                got false                PASS
+isPrime(1)                 expected false                got false                PASS
+isPrime(-7)                expected false                got false                PASS
+isPrime(97)                expected true                 got true                 PASS
+isPrime(91)                expected false                got false                PASS
+isPrime(999999999989)      expected true                 got true                 PASS
+isPrime(999999999999)      expected false                got false                PASS
+--- nPr tests ---
+nPr(5, 0)                  expected 1                    got 1                    PASS
+nPr(5, 3)                  expected 60                   got 60                   PASS
+nPr(10, 4)                 expected 5040                 got 5040                 PASS
+nPr(20, 20)                expected 2432902008176640000  got 2432902008176640000  PASS
+nPr(3, 5)                  expected 0                    got 0                    PASS
+nPr(-1, 2)                 expected -1                   got -1                   PASS
+nPr(21, 3)                 expected -1                   got -1                   PASS
+--- nCr tests ---
+nCr(7, 0)                  expected 1                    got 1                    PASS
+nCr(7, 7)                  expected 1                    got 1                    PASS
+nCr(5, 2)                  expected 10                   got 10                   PASS
+nCr(10, 3)                 expected 120                  got 120                  PASS
+nCr(60, 30)                expected 118264581564861424   got 118264581564861424   PASS
+nCr(4, 6)                  expected 0                    got 0                    PASS
+nCr(-3, 2)                 expected -1                   got -1                   PASS
+nCr(61, 2)                 expected -1                   got -1                   PASS
+--- Test 1: createGraph(5, 4) ---
+Edge 0: 4 - 1
+Edge 1: 0 - 2
+Edge 2: 2 - 3
+Edge 3: 0 - 4
+--- Test 2: undirected, N = 5, E = 6 (two runs) ---
+Run 1, adjacency matrix:
+0 0 1 1 1 
+0 0 0 1 0 
+1 0 0 1 1 
+1 1 1 0 0 
+1 0 1 0 0 
+Node 0: degree = 3
+Node 1: degree = 1
+Node 2: degree = 3
+Node 3: degree = 3
+Node 4: degree = 2
+Check: sum of degrees = 12, 2E = 12 -> OK
+Run 2, adjacency matrix:
+0 0 0 1 1 
+0 0 1 1 1 
+0 1 0 0 0 
+1 1 0 0 1 
+1 1 0 1 0 
+Node 0: degree = 2
+Node 1: degree = 3
+Node 2: degree = 1
+Node 3: degree = 3
+Node 4: degree = 3
+Check: sum of degrees = 12, 2E = 12 -> OK
+--- Test 3: directed, N = 5, E = 6 (two runs) ---
+Run 1, adjacency matrix:
+0 0 0 0 0 
+0 0 0 1 0 
+0 0 0 1 1 
+0 0 1 0 0 
+0 0 1 1 0 
+Node 0: in-degree = 0, out-degree = 0
+Node 1: in-degree = 0, out-degree = 1
+Node 2: in-degree = 2, out-degree = 2
+Node 3: in-degree = 3, out-degree = 1
+Node 4: in-degree = 1, out-degree = 2
+Check: sum in = 6, sum out = 6, E = 6 -> OK
+Run 2, adjacency matrix:
+0 0 0 1 0 
+0 0 1 1 0 
+0 0 0 0 0 
+0 1 1 0 0 
+0 0 1 0 0 
+Node 0: in-degree = 0, out-degree = 1
+Node 1: in-degree = 1, out-degree = 2
+Node 2: in-degree = 3, out-degree = 0
+Node 3: in-degree = 2, out-degree = 2
+Node 4: in-degree = 0, out-degree = 1
+Check: sum in = 6, sum out = 6, E = 6 -> OK
+--- Test 4: invalid calls ---
+createGraph(5, 11)              -> NULL (max E is 10)
+createAdjacencyMatrix(5,11,0)   -> NULL (max E is 10)
+createAdjacencyMatrix(5,21,1)   -> NULL (max E is 20)
+createAdjacencyMatrix(0,0,0)    -> NULL (N must be >= 1)
+createAdjacencyMatrix(5,3,2)    -> NULL (Directed must be 0 or 1)
+printDegree(5, NULL, 0)         -> Error: printDegree got invalid input (need 1 <= N <= 100, a non-NULL matrix and Directed 0 or 1).
